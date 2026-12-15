@@ -5,13 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>INVERSIÓN PRO MAX</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#080c09;color:white}
 header{background:#101812;padding:18px;border-bottom:1px solid #183c27;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .logo{font-size:20px;font-weight:bold}
-.logo span{color:#19d477}
+.logo span,.hero span{color:#19d477}
 button{background:#19d477;color:#06130b;border:0;padding:12px 18px;border-radius:7px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.5}
 nav{display:flex;gap:10px}
@@ -19,7 +18,6 @@ nav button{background:transparent;color:white;border:1px solid #294b35}
 .container{max-width:1100px;margin:auto;padding:30px 20px}
 .hero{padding:55px 20px;text-align:center;background:linear-gradient(135deg,#102319,#080c09)}
 .hero h1{font-size:34px;margin-bottom:15px}
-.hero span{color:#19d477}
 .hero p{color:#a5b5aa;line-height:1.6;margin-bottom:22px}
 .section-title{font-size:23px;margin-bottom:20px}
 .projects,.resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
@@ -40,7 +38,7 @@ nav button{background:transparent;color:white;border:1px solid #294b35}
 .modal-content input,.modal-content select{width:100%;padding:13px;margin:8px 0 13px;border-radius:6px;border:1px solid #31533b;background:#080c09;color:white;font-size:15px}
 .modal-content button{width:100%;margin-top:8px}
 .close{float:right;color:#19d477;font-size:25px;cursor:pointer}
-#mensaje{margin-top:14px;font-size:14px;line-height:1.5}
+#mensaje,#mensajeCarga{margin-top:14px;font-size:14px;line-height:1.5}
 .mensaje-error{color:#ff7777}
 .mensaje-ok{color:#19d477}
 .aviso,.nota{color:#a5b5aa;font-size:13px;line-height:1.6;margin-top:15px}
@@ -52,237 +50,202 @@ nav button{background:transparent;color:white;border:1px solid #294b35}
 .estado-pendiente{color:#ffd36b}
 footer{text-align:center;padding:30px;color:#809087;border-top:1px solid #183c27;font-size:13px;line-height:1.8}
 @media(max-width:600px){
- header{padding:14px}
- .hero h1{font-size:27px}
- nav{width:100%}
- nav button{flex:1}
- .bienvenida h1{font-size:21px}
+header{padding:14px}
+.hero h1{font-size:27px}
+nav{width:100%}
+nav button{flex:1}
+.bienvenida h1{font-size:21px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">INVERSIÓN <span>PRO MAX</span></div>
-
-  <nav id="navegacion">
-    <button onclick="abrirModal('login')">Ingresar</button>
-    <button onclick="abrirModal('registro')">Registrarse</button>
-  </nav>
-
-  <div id="cuentaUsuario">
-    <span id="nombreUsuario"></span>
-    <button onclick="cerrarSesion()">Salir</button>
-  </div>
+<div class="logo">INVERSIÓN <span>PRO MAX</span></div>
+<nav id="navegacion">
+<button type="button" onclick="abrirModal('login')">Ingresar</button>
+<button type="button" onclick="abrirModal('registro')">Registrarse</button>
+</nav>
+<div id="cuentaUsuario">
+<span id="nombreUsuario"></span>
+<button type="button" onclick="cerrarSesion()">Salir</button>
+</div>
 </header>
 
 <section class="hero" id="portada">
-  <h1>Invertí en <span>proyectos</span></h1>
-  <p>Explorá proyectos y conocé nuestra plataforma demostrativa.</p>
-  <button onclick="document.getElementById('proyectos').scrollIntoView({behavior:'smooth'})">
-    EXPLORAR PROYECTOS
-  </button>
+<h1>Invertí en <span>proyectos</span></h1>
+<p>Explorá proyectos y conocé nuestra plataforma demostrativa.</p>
+<button type="button" onclick="document.getElementById('proyectos').scrollIntoView({behavior:'smooth'})">EXPLORAR PROYECTOS</button>
 </section>
 
 <main class="container" id="panelUsuario">
+<div class="bienvenida">
+<h1>¡Bienvenido, <span id="saludoNombre"></span>!</h1>
+<p>Este es tu panel personal.</p>
+<span class="etiqueta">CUENTA DE DEMOSTRACIÓN</span>
+</div>
 
-  <div class="bienvenida">
-    <h1>¡Bienvenido, <span id="saludoNombre"></span>!</h1>
-    <p>Este es tu panel personal.</p>
-    <span class="etiqueta">CUENTA DE DEMOSTRACIÓN</span>
-  </div>
+<div style="margin-bottom:25px">
+<button type="button" onclick="abrirCarga()">＋ CARGAR SALDO</button>
+</div>
 
-  <div style="margin-bottom:25px">
-    <button onclick="abrirCarga()">＋ CARGAR SALDO</button>
-  </div>
+<div class="resumen">
+<div class="card">
+<h3>Saldo ficticio</h3>
+<div class="numero" id="saldo">$10.000</div>
+<span class="etiqueta">CRÉDITOS DEMO</span>
+</div>
+<div class="card">
+<h3>Participaciones</h3>
+<div class="numero" id="cantidadParticipaciones">0</div>
+<span class="etiqueta">DE PRUEBA</span>
+</div>
+<div class="card">
+<h3>Solicitudes de carga</h3>
+<div class="numero" id="cantidadSolicitudes">0</div>
+<span class="etiqueta">DE PRUEBA</span>
+</div>
+</div>
 
-  <div class="resumen">
-    <div class="card">
-      <h3>Saldo ficticio</h3>
-      <div class="numero" id="saldo">$10.000</div>
-      <span class="etiqueta">CRÉDITOS DEMO</span>
-    </div>
+<section class="panel-seccion" style="margin-top:35px">
+<h2 class="section-title">Proyectos disponibles</h2>
+<div class="projects">
+<div class="card">
+<div class="symbol">📦</div>
+<h3>Proyecto comercial</h3>
+<p>Simulación de compra y comercialización de mercadería.</p>
+<div class="status">● PROYECTO DEMO</div>
+<button type="button" onclick="simularParticipacion('Proyecto comercial')">SIMULAR PARTICIPACIÓN</button>
+</div>
+<div class="card">
+<div class="symbol">☀️</div>
+<h3>Proyecto energético</h3>
+<p>Simulación de equipamiento energético.</p>
+<div class="status">● PROYECTO DEMO</div>
+<button type="button" onclick="simularParticipacion('Proyecto energético')">SIMULAR PARTICIPACIÓN</button>
+</div>
+<div class="card">
+<div class="symbol">💻</div>
+<h3>Proyecto tecnológico</h3>
+<p>Simulación de comercialización de productos tecnológicos.</p>
+<div class="status">● PROYECTO DEMO</div>
+<button type="button" onclick="simularParticipacion('Proyecto tecnológico')">SIMULAR PARTICIPACIÓN</button>
+</div>
+</div>
+</section>
 
-    <div class="card">
-      <h3>Participaciones</h3>
-      <div class="numero" id="cantidadParticipaciones">0</div>
-      <span class="etiqueta">DE PRUEBA</span>
-    </div>
+<section class="panel-seccion">
+<h2 class="section-title">Mis participaciones</h2>
+<div id="listaParticipaciones" class="vacio">Todavía no tenés participaciones.</div>
+</section>
 
-    <div class="card">
-      <h3>Solicitudes de carga</h3>
-      <div class="numero" id="cantidadSolicitudes">0</div>
-      <span class="etiqueta">DE PRUEBA</span>
-    </div>
-  </div>
+<section class="panel-seccion">
+<h2 class="section-title">Mis solicitudes de carga</h2>
+<div id="listaSolicitudes" class="vacio">Todavía no hay solicitudes.</div>
+</section>
 
-  <section class="panel-seccion" style="margin-top:35px">
-    <h2 class="section-title">Proyectos disponibles</h2>
-    <div class="projects">
+<section class="panel-seccion">
+<h2 class="section-title">Historial de movimientos</h2>
+<div id="historial" class="vacio">Todavía no hay movimientos.</div>
+</section>
 
-      <div class="card">
-        <div class="symbol">📦</div>
-        <h3>Proyecto comercial</h3>
-        <p>Simulación de compra y comercialización de mercadería.</p>
-        <div class="status">● PROYECTO DEMO</div>
-        <button onclick="simularParticipacion('Proyecto comercial')">SIMULAR PARTICIPACIÓN</button>
-      </div>
-
-      <div class="card">
-        <div class="symbol">☀️</div>
-        <h3>Proyecto energético</h3>
-        <p>Simulación de equipamiento energético.</p>
-        <div class="status">● PROYECTO DEMO</div>
-        <button onclick="simularParticipacion('Proyecto energético')">SIMULAR PARTICIPACIÓN</button>
-      </div>
-
-      <div class="card">
-        <div class="symbol">💻</div>
-        <h3>Proyecto tecnológico</h3>
-        <p>Simulación de comercialización de productos tecnológicos.</p>
-        <div class="status">● PROYECTO DEMO</div>
-        <button onclick="simularParticipacion('Proyecto tecnológico')">SIMULAR PARTICIPACIÓN</button>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="panel-seccion">
-    <h2 class="section-title">Mis participaciones</h2>
-    <div id="listaParticipaciones" class="vacio">
-      Todavía no tenés participaciones.
-    </div>
-  </section>
-
-  <section class="panel-seccion">
-    <h2 class="section-title">Mis solicitudes de carga</h2>
-    <div id="listaSolicitudes" class="vacio">
-      Todavía no hay solicitudes.
-    </div>
-  </section>
-
-  <section class="panel-seccion">
-    <h2 class="section-title">Historial de movimientos</h2>
-    <div id="historial" class="vacio">
-      Todavía no hay movimientos.
-    </div>
-  </section>
-
-  <div class="nota">
-    MODO DEMO: los créditos, solicitudes y participaciones son ficticios.
-    No se reciben transferencias, depósitos ni criptomonedas.
-    Los comprobantes seleccionados no se envían ni se almacenan.
-  </div>
-
+<div class="nota">
+MODO DEMO: los créditos, solicitudes y participaciones son ficticios.
+No se reciben transferencias, depósitos ni criptomonedas.
+Los comprobantes seleccionados no se envían ni se almacenan.
+</div>
 </main>
 
 <main class="container" id="proyectos">
-  <h2 class="section-title">Proyectos disponibles</h2>
-  <div class="projects">
-    <div class="card">
-      <div class="symbol">📦</div>
-      <h3>Proyecto comercial</h3>
-      <p>Proyecto demostrativo de comercialización.</p>
-      <div class="status">● PROYECTO DE PRUEBA</div>
-      <button onclick="verProyecto('Proyecto comercial')">VER DETALLES</button>
-    </div>
-    <div class="card">
-      <div class="symbol">☀️</div>
-      <h3>Proyecto energético</h3>
-      <p>Proyecto demostrativo energético.</p>
-      <div class="status">● PROYECTO DE PRUEBA</div>
-      <button onclick="verProyecto('Proyecto energético')">VER DETALLES</button>
-    </div>
-    <div class="card">
-      <div class="symbol">💻</div>
-      <h3>Proyecto tecnológico</h3>
-      <p>Proyecto demostrativo tecnológico.</p>
-      <div class="status">● PROYECTO DE PRUEBA</div>
-      <button onclick="verProyecto('Proyecto tecnológico')">VER DETALLES</button>
-    </div>
-  </div>
+<h2 class="section-title">Proyectos disponibles</h2>
+<div class="projects">
+<div class="card">
+<div class="symbol">📦</div>
+<h3>Proyecto comercial</h3>
+<p>Proyecto demostrativo de comercialización.</p>
+<div class="status">● PROYECTO DE PRUEBA</div>
+<button type="button" onclick="verProyecto('Proyecto comercial')">VER DETALLES</button>
+</div>
+<div class="card">
+<div class="symbol">☀️</div>
+<h3>Proyecto energético</h3>
+<p>Proyecto demostrativo energético.</p>
+<div class="status">● PROYECTO DE PRUEBA</div>
+<button type="button" onclick="verProyecto('Proyecto energético')">VER DETALLES</button>
+</div>
+<div class="card">
+<div class="symbol">💻</div>
+<h3>Proyecto tecnológico</h3>
+<p>Proyecto demostrativo tecnológico.</p>
+<div class="status">● PROYECTO DE PRUEBA</div>
+<button type="button" onclick="verProyecto('Proyecto tecnológico')">VER DETALLES</button>
+</div>
+</div>
 </main>
 
 <footer>
-  INVERSIÓN PRO MAX © 2026
-  <p>Plataforma demostrativa. No recibe inversiones reales.</p>
+INVERSIÓN PRO MAX © 2026
+<p>Plataforma demostrativa. No recibe inversiones reales.</p>
 </footer>
 
-<!-- MODAL REGISTRO E INGRESO -->
-
 <div class="modal" id="modal">
-  <div class="modal-content">
-    <span class="close" onclick="cerrarModal()">×</span>
-    <h2 id="modalTitulo">Crear cuenta</h2>
-
-    <form id="formulario">
-      <input id="nombre" type="text" placeholder="Nombre completo" autocomplete="name" required>
-      <input id="email" type="email" placeholder="Correo electrónico" autocomplete="email" required>
-      <input id="password" type="password" placeholder="Contraseña (mínimo 8 caracteres)" minlength="8" required>
-      <button id="enviar" type="submit">CONTINUAR</button>
-    </form>
-
-    <p id="mensaje" role="status"></p>
-    <p class="aviso">Plataforma de prueba. No recibe depósitos reales.</p>
-  </div>
+<div class="modal-content">
+<span class="close" onclick="cerrarModal()">×</span>
+<h2 id="modalTitulo">Crear cuenta</h2>
+<form id="formulario">
+<input id="nombre" type="text" placeholder="Nombre completo" autocomplete="name" required>
+<input id="email" type="email" placeholder="Correo electrónico" autocomplete="email" required>
+<input id="password" type="password" placeholder="Contraseña (mínimo 8 caracteres)" minlength="8" required>
+<button id="enviar" type="submit">CONTINUAR</button>
+</form>
+<p id="mensaje" role="status"></p>
+<p class="aviso">Plataforma de prueba. No recibe depósitos reales.</p>
+</div>
 </div>
 
-<!-- MODAL CARGA DE SALDO -->
-
 <div class="modal" id="modalCarga">
-  <div class="modal-content">
-    <span class="close" onclick="cerrarCarga()">×</span>
-    <h2>Cargar saldo</h2>
+<div class="modal-content">
+<span class="close" onclick="cerrarCarga()">×</span>
+<h2>Cargar saldo</h2>
+<p class="aviso">Elegí un método para simular una solicitud de carga. No realices transferencias ni envíes criptomonedas.</p>
 
-    <p class="aviso">
-      Elegí un método para simular una solicitud de carga.
-      No realices transferencias ni envíes criptomonedas.
-    </p>
+<form id="formCarga">
+<label for="metodoCarga">Método de carga</label>
+<select id="metodoCarga" required onchange="actualizarMetodo()">
+<option value="">Seleccionar método</option>
+<option value="Transferencia bancaria">Transferencia bancaria</option>
+<option value="USDT">USDT - Criptomoneda</option>
+</select>
 
-    <form id="formCarga">
+<div id="opcionesRed" style="display:none">
+<label for="redCarga">Red de USDT (simulada)</label>
+<select id="redCarga">
+<option value="TRC20">TRC20</option>
+<option value="ERC20">ERC20</option>
+</select>
+</div>
 
-      <label for="metodoCarga">Método de carga</label>
-      <select id="metodoCarga" required onchange="actualizarMetodo()">
-        <option value="">Seleccionar método</option>
-        <option value="Transferencia bancaria">Transferencia bancaria</option>
-        <option value="USDT">USDT - Criptomoneda</option>
-      </select>
+<div class="nota" id="instruccionesCarga">Seleccioná un método para continuar.</div>
 
-      <div id="opcionesRed" style="display:none">
-        <label for="redCarga">Red de USDT (simulada)</label>
-        <select id="redCarga">
-          <option value="TRC20">TRC20</option>
-          <option value="ERC20">ERC20</option>
-        </select>
-      </div>
+<label for="importeCarga">Importe de prueba</label>
+<input id="importeCarga" type="number" min="1" max="1000000" step="1" placeholder="Ejemplo: 100" required>
 
-      <div class="nota" id="instruccionesCarga">
-        Seleccioná un método para continuar.
-      </div>
+<label for="comprobante">Comprobante de prueba (opcional)</label>
+<input id="comprobante" type="file" accept="image/*,.pdf">
+<p id="nombreArchivo" class="aviso"></p>
+<button type="submit" id="enviarCarga">CREAR SOLICITUD DEMO</button>
+</form>
 
-      <label for="importeCarga">Importe de prueba</label>
-      <input id="importeCarga" type="number" min="1" max="1000000" step="1" placeholder="Ejemplo: 100" required>
-
-      <label for="comprobante">Comprobante de prueba (opcional)</label>
-      <input id="comprobante" type="file" accept="image/*,.pdf">
-
-      <p id="nombreArchivo" class="aviso"></p>
-
-      <button type="submit" id="enviarCarga">CREAR SOLICITUD DEMO</button>
-    </form>
-
-    <p id="mensajeCarga" role="status"></p>
-
-    <button onclick="cerrarCarga()" style="background:#26392c;color:white">
-      CERRAR
-    </button>
-  </div>
+<p id="mensajeCarga" role="status"></p>
+<button type="button" onclick="cerrarCarga()" style="background:#26392c;color:white">CERRAR</button>
+</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
+ 
+"use strict";
+
 let supabaseClient = null;
 let modo = "registro";
 let configuracionLista = false;
@@ -300,15 +263,23 @@ const password = document.getElementById("password");
 const mensaje = document.getElementById("mensaje");
 const enviar = document.getElementById("enviar");
 
+function mostrarMensaje(texto,tipo) {
+  mensaje.textContent = texto;
+  mensaje.className = tipo === "error" ? "mensaje-error" : "mensaje-ok";
+}
+
 async function conectarSupabase() {
   try {
     const respuesta = await fetch("/api/config");
-    if (!respuesta.ok) throw new Error("Error de configuración.");
+
+    if (!respuesta.ok) {
+      throw new Error("No se pudo obtener la configuración del servidor.");
+    }
 
     const config = await respuesta.json();
 
     if (!config.supabaseUrl || !config.supabaseKey || !window.supabase) {
-      throw new Error("Faltan datos de conexión.");
+      throw new Error("Faltan datos de conexión con Supabase.");
     }
 
     supabaseClient = window.supabase.createClient(
@@ -319,6 +290,7 @@ async function conectarSupabase() {
     configuracionLista = true;
 
     const {data,error} = await supabaseClient.auth.getSession();
+
     if (error) throw error;
 
     actualizarCuenta(data.session);
@@ -357,6 +329,7 @@ function actualizarCuenta(session) {
       nombreGuardado;
 
     actualizarPanel();
+
   } else {
     panel.style.display = "none";
     portada.style.display = "block";
@@ -383,6 +356,7 @@ function abrirModal(tipo) {
   enviar.textContent =
     tipo === "registro" ? "CREAR CUENTA" : "INGRESAR";
 
+  enviar.disabled = false;
   mensaje.textContent = "";
   modal.style.display = "flex";
 }
@@ -395,7 +369,10 @@ async function procesarFormulario(event) {
   event.preventDefault();
 
   if (!configuracionLista || !supabaseClient) {
-    mostrarMensaje("No se pudo conectar con el servidor.", "error");
+    mostrarMensaje(
+      "La conexión todavía no está disponible. Recargá la página e intentá nuevamente.",
+      "error"
+    );
     return;
   }
 
@@ -434,7 +411,10 @@ async function procesarFormulario(event) {
         formulario.reset();
         setTimeout(cerrarModal,1500);
       } else {
-        mostrarMensaje("Registro recibido. Confirmá tu correo electrónico.","ok");
+        mostrarMensaje(
+          "Registro recibido. Revisá tu correo electrónico para confirmar la cuenta.",
+          "ok"
+        );
         formulario.reset();
       }
 
@@ -448,14 +428,16 @@ async function procesarFormulario(event) {
       if (error) throw error;
 
       mostrarMensaje("¡Bienvenido!","ok");
-      formulario.reset();
       actualizarCuenta(data.session);
       setTimeout(cerrarModal,1000);
     }
 
   } catch(error) {
-    console.error(error);
-    mostrarMensaje(error.message || "No se pudo completar la operación.","error");
+    console.error("Error de autenticación:",error);
+    mostrarMensaje(
+      error.message || "No se pudo completar la operación.",
+      "error"
+    );
   } finally {
     enviar.disabled = false;
     enviar.textContent =
@@ -463,9 +445,11 @@ async function procesarFormulario(event) {
   }
 }
 
-function mostrarMensaje(texto,tipo) {
-  mensaje.textContent = texto;
-  mensaje.className = tipo === "error" ? "mensaje-error" : "mensaje-ok";
+function reiniciarDemo() {
+  saldoDemo = 10000;
+  participaciones = [];
+  movimientos = [];
+  solicitudes = [];
 }
 
 function actualizarPanel() {
@@ -479,19 +463,22 @@ function actualizarPanel() {
     solicitudes.length;
 
   mostrarLista("listaParticipaciones",participaciones,item =>
-    item.proyecto + " — " + item.creditos.toLocaleString("es-AR") +
+    item.proyecto + " — " +
+    item.creditos.toLocaleString("es-AR") +
     " créditos ficticios"
   );
 
   mostrarLista("listaSolicitudes",solicitudes,item =>
-    item.metodo + " — " + item.importe.toLocaleString("es-AR") +
+    item.metodo + " — " +
+    item.importe.toLocaleString("es-AR") +
     " — " + item.estado,
     "estado-pendiente"
   );
 
   mostrarLista("historial",movimientos,item =>
     item.concepto + " — " +
-    item.creditos.toLocaleString("es-AR") + " créditos"
+    item.creditos.toLocaleString("es-AR") +
+    " créditos"
   );
 }
 
@@ -513,6 +500,7 @@ function mostrarLista(id,items,formato,claseExtra="") {
 
     const texto = document.createElement("span");
     texto.textContent = formato(item);
+
     if (claseExtra) texto.className = claseExtra;
 
     fila.appendChild(texto);
@@ -548,11 +536,22 @@ function simularParticipacion(proyecto) {
   alert("Participación de prueba registrada.");
 }
 
+function verProyecto(proyecto) {
+  alert(
+    proyecto +
+    "\n\nEste proyecto forma parte de la demostración de INVERSIÓN PRO MAX."
+  );
+}
+
 function abrirCarga() {
+  const formularioCarga = document.getElementById("formCarga");
+
+  formularioCarga.reset();
+
   document.getElementById("modalCarga").style.display = "flex";
-  document.getElementById("formCarga").reset();
   document.getElementById("mensajeCarga").textContent = "";
   document.getElementById("nombreArchivo").textContent = "";
+
   actualizarMetodo();
 }
 
@@ -568,7 +567,7 @@ function actualizarMetodo() {
   if (metodo === "Transferencia bancaria") {
     opcionesRed.style.display = "none";
     instrucciones.textContent =
-      "MODO DEMO: aquí se mostrarían los datos bancarios una vez habilitado legalmente el servicio. No realices transferencias.";
+      "MODO DEMO: esta opción es solo una simulación. No realices transferencias.";
   } else if (metodo === "USDT") {
     opcionesRed.style.display = "block";
     instrucciones.textContent =
@@ -581,9 +580,12 @@ function actualizarMetodo() {
 
 document.getElementById("comprobante").addEventListener("change",function() {
   const archivo = this.files[0];
+
   document.getElementById("nombreArchivo").textContent =
-    archivo ? "Archivo seleccionado: " + archivo.name +
-    ". No se enviará ni almacenará." : "";
+    archivo
+      ? "Archivo seleccionado: " + archivo.name +
+        ". No se enviará ni almacenará."
+      : "";
 });
 
 document.getElementById("formCarga").addEventListener("submit",function(event) {
@@ -606,15 +608,55 @@ document.getElementById("formCarga").addEventListener("submit",function(event) {
   }
 
   const red = metodo === "USDT"
-    ? document.getElementById("redCarga").value : "";
+    ? document.getElementById("redCarga").value
+    : "";
 
   solicitudes.unshift({
-    metodo: metodo + (red ? " (" + red + ")" : ""),
-    importe: importe,
-    estado: "PENDIENTE - DEMO"
+    metodo:metodo + (red ? " (" + red + ")" : ""),
+    importe:importe,
+    estado:"PENDIENTE - DEMO"
   });
 
   document.getElementById("mensajeCarga").textContent =
     "Solicitud de prueba creada. No se realizó ningún pago ni se acreditó saldo.";
 
-  document.getElementByI
+  document.getElementById("importeCarga").value = "";
+  document.getElementById("comprobante").value = "";
+  document.getElementById("nombreArchivo").textContent = "";
+
+  actualizarPanel();
+});
+
+async function cerrarSesion() {
+  if (!supabaseClient) {
+    alert("No hay conexión disponible.");
+    return;
+  }
+
+  try {
+    const {error} = await supabaseClient.auth.signOut();
+
+    if (error) throw error;
+
+    cerrarModal();
+    cerrarCarga();
+
+  } catch(error) {
+    console.error(error);
+    alert("No se pudo cerrar la sesión: " + error.message);
+  }
+}
+
+formulario.addEventListener("submit",procesarFormulario);
+
+document.addEventListener("keydown",function(event) {
+  if (event.key === "Escape") {
+    cerrarModal();
+    cerrarCarga();
+  }
+});
+
+conectarSupabase();
+</script>
+</body>
+</html>
